@@ -306,6 +306,7 @@ RAG_Based_AI_Notebook/
 │   ├── public/
 │   ├── src/
 │   │   ├── components/            # Notebook, source, chat, and Studio UI
+│   │   ├── constants/             # Shared UI styles and Studio tool metadata
 │   │   ├── hooks/                 # Chat, source, Studio, route, and theme state
 │   │   ├── services/              # API client and stream handling
 │   │   ├── utils/                 # Chat export
