@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiRotateCcw, FiXCircle } from "react-icons/fi";
 
-import { PILL_BTN, PRIMARY_BTN } from "../hooks/Ui.js";
+import { PILL_BTN, PRIMARY_BTN } from "../constants/ui.js";
 
 const LETTERS = "ABCDEFGH";
 

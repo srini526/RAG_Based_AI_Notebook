@@ -22,7 +22,7 @@ import LibraryPanel from "./LibraryPanel.jsx";
 import Panel, { Rail } from "./Panel.jsx";
 import SourceModal from "./SourceModal.jsx";
 import StudioPanel from "./StudioPanel.jsx";
-import { ICON_BTN } from "../hooks/Ui.js";
+import { ICON_BTN } from "../constants/ui.js";
 
 const TABS = [
   { id: "sources", label: "Sources", icon: FiBookOpen },

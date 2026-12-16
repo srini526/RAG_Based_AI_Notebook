@@ -4,7 +4,7 @@ A source-grounded AI workspace for turning documents, lecture material, recordin
 
 The application is built around two LangGraph workflows: one for asynchronous source ingestion and indexing, and one for agentic retrieval and answer generation. A separate Cloudflare Workers AI model powers Studio generation, while notebook content and embeddings are persisted in SQLite or PostgreSQL.
 
-[Live application](https://ragbasedainotebook.vercel.app/) · [Development roadmap](./plan.md)
+[Live application](https://ragbasedainotebook.vercel.app/) · [Development roadmap](./docs/roadmap.md)
 
 ---
 
@@ -235,7 +235,7 @@ Keep the key private and store a backup somewhere safe. Anyone with the key can 
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React 19, Vite 8, Tailwind CSS 4 |
+| Frontend | React 19, Vite 6, Tailwind CSS 4 |
 | UI and rendering | React Icons, React Markdown, remark-gfm, rehype-highlight, Highlight.js |
 | Frontend state and tests | React hooks, Vitest, Testing Library, jsdom |
 | Backend | Python 3.12, Flask 3, Gunicorn, Flask-CORS, Flask-Limiter |
@@ -279,6 +279,7 @@ RAG_Based_AI_Notebook/
 │   │   ├── generate.py            # Studio generation
 │   │   ├── ingest.py              # Background ingestion manager
 │   │   ├── ingest_graph.py        # LangGraph ingestion workflow
+│   │   ├── ocr.py                 # Image and scanned-PDF OCR
 │   │   ├── parsers.py             # PDF, Office, text, Markdown parsing
 │   │   ├── prompts.py             # Chat, grading, check, and Studio prompts
 │   │   ├── reranker.py            # Cloudflare BGE reranker
@@ -290,6 +291,7 @@ RAG_Based_AI_Notebook/
 │   │   ├── webpage.py             # Webpage / PDF extraction
 │   │   ├── websearch.py           # Optional Tavily search
 │   │   └── youtube.py             # YouTube captions and audio fallback
+│   ├── scripts/                   # Manual development checks
 │   ├── tests/                     # Backend unit and integration tests
 │   ├── .env.example
 │   ├── Dockerfile
@@ -317,7 +319,8 @@ RAG_Based_AI_Notebook/
 │   └── vite.config.js
 ├── docker-compose.yml
 ├── LICENSE
-├── plan.md
+├── docs/
+│   └── roadmap.md
 └── README.md
 ~~~
 
@@ -698,7 +701,7 @@ For a local machine or VPS with persistent storage, Docker Compose runs both ser
 
 ## Roadmap
 
-See [plan.md](./plan.md) for the planned reliability, retrieval-quality, source-ingestion, security, and performance improvements.
+See [the development roadmap](./docs/roadmap.md) for the planned reliability, retrieval-quality, source-ingestion, security, and performance improvements.
 
 ## License
 

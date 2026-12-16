@@ -20,7 +20,7 @@ vi.mock("../services/api", () => ({
 }));
 
 import { addUrl, createNote, streamChat, streamGenerate, updateNote, uploadFile } from "../services/api";
-import AddSourcesDialog from "./Addsourcesdialog";
+import AddSourcesDialog from "./AddSourcesDialog";
 import Flashcards from "./Flashcards";
 import Markdown from "./Markdown";
 import MindMap from "./MindMap";

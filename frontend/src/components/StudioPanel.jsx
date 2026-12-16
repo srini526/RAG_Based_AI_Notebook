@@ -4,8 +4,8 @@ import { FiAlertCircle, FiChevronsRight, FiEdit2, FiFolder, FiLayers, FiLoader, 
 import NoteEditor from "./NoteEditor.jsx";
 import OutputViewer from "./OutputViewer.jsx";
 import Panel from "./Panel.jsx";
-import { ago, TOOL } from "../hooks/Studiotools.js";
-import { ICON_BTN, PILL_BTN } from "../hooks/Ui.js";
+import { ago, TOOL } from "../constants/studioTools.js";
+import { ICON_BTN, PILL_BTN } from "../constants/ui.js";
 
 const TOOL_GROUPS = [
   { label: "Review the material", ids: ["briefing", "mindmap", "timeline", "faq"] },

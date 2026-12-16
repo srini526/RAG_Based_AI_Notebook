@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiMaximize, FiMinus, FiPlus } from "react-icons/fi";
 
-import { ICON_BTN } from "../hooks/Ui.js";
+import { ICON_BTN } from "../constants/ui.js";
 
 // A three-level mind map (centre -> branches -> leaves) drawn as SVG.
 // Drag to pan, buttons to zoom, click a branch to fold or unfold it.

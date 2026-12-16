@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 
 import Panel from "./Panel.jsx";
-import { PILL_BTN, PRIMARY_BTN } from "../hooks/Ui.js";
+import { PILL_BTN, PRIMARY_BTN } from "../constants/ui.js";
 
 const FIELD = "w-full rounded-xl border border-[#E6E1D6] bg-white px-3 py-2.5 text-sm dark:border-[#35322F] dark:bg-[#141312]";
 

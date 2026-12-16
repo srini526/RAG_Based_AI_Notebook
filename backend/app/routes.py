@@ -208,7 +208,10 @@ def make_blueprint(svc, limiter) -> Blueprint:
         _, lib = current()
         check_capacity(lib)
         data = _json_object()
-        url = str(data.get("url", "")).strip()
+        url = data.get("url", "")
+        if not isinstance(url, str):
+            raise ApiError("bad_url", "Please provide a valid link.", 400)
+        url = url.strip()
         if not url or len(url) > 2000:
             raise ApiError("bad_url", "Please provide a valid link.", 400)
         video_id = validate_source_url(url)
@@ -242,7 +245,10 @@ def make_blueprint(svc, limiter) -> Blueprint:
     def prepare():
         nid, lib = current()
         data = _json_object()
-        question = str(data.get("question", "")).strip()
+        question = data.get("question", "")
+        if not isinstance(question, str):
+            raise ApiError("bad_question", "Question must be text.", 400)
+        question = question.strip()
         if not question:
             raise ApiError("empty_question", "Question cannot be empty.", 400)
         if len(question) > MAX_QUESTION:

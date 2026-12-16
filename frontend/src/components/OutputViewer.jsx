@@ -18,8 +18,8 @@ import MindMap from "./MindMap.jsx";
 import Panel from "./Panel.jsx";
 import Quiz from "./Quiz.jsx";
 import { SourceChip } from "./SourceCard.jsx";
-import { TOOL } from "../hooks/Studiotools.js";
-import { ICON_BTN } from "../hooks/Ui.js";
+import { TOOL } from "../constants/studioTools.js";
+import { ICON_BTN } from "../constants/ui.js";
 
 const Markdown = lazy(() => import("./Markdown"));
 
