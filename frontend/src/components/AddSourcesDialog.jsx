@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FiFileText, FiGlobe, FiLink, FiUploadCloud, FiX, FiYoutube } from "react-icons/fi";
 
-import { ICON_BTN, PILL_BTN, PRIMARY_BTN } from "../hooks/Ui.js";
+import { ICON_BTN, PILL_BTN, PRIMARY_BTN } from "../constants/ui.js";
 
 const FIELD = "w-full rounded-xl border border-[#D6CFC2] bg-white px-3 py-2 text-sm dark:border-[#35322F] dark:bg-[#141312]";
 

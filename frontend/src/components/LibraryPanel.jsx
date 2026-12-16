@@ -14,9 +14,9 @@ import {
   FiYoutube,
 } from "react-icons/fi";
 
-import AddSourcesDialog from "./Addsourcesdialog.jsx";
+import AddSourcesDialog from "./AddSourcesDialog.jsx";
 import Panel from "./Panel.jsx";
-import { ICON_BTN, PILL_BTN } from "../hooks/Ui.js";
+import { ICON_BTN, PILL_BTN } from "../constants/ui.js";
 
 const KIND = {
   pdf: { icon: FiFileText, tint: "bg-red-50 text-red-700 dark:bg-red-400/10 dark:text-red-300" },

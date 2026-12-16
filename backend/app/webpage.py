@@ -21,26 +21,24 @@ def fetch(url: str) -> tuple[bytes, str, str, str | None]:
         try:
             r = requests.get(current, headers={"User-Agent": UA}, timeout=15,
                              stream=True, allow_redirects=False)
-        except requests.RequestException:
-            raise UserError("Couldn't reach that link.")
-        if r.status_code in (301, 302, 303, 307, 308):
-            loc = r.headers.get("Location")
-            r.close()
-            if not loc:
-                raise UserError("The link redirected to nowhere.")
-            current = urljoin(current, loc)
-            continue
-        if r.status_code >= 400:
-            r.close()
-            raise UserError(f"The site returned an error ({r.status_code}).")
-        ctype = r.headers.get("Content-Type", "").split(";")[0].strip().lower()
-        buf = bytearray()
-        for part in r.iter_content(65536):
-            buf.extend(part)
-            if len(buf) > MAX_BYTES:
-                r.close()
-                raise UserError("That page is too large.")
-        return bytes(buf), ctype, current, r.encoding
+            with r:
+                if r.status_code in (301, 302, 303, 307, 308):
+                    loc = r.headers.get("Location")
+                    if not loc:
+                        raise UserError("The link redirected to nowhere.")
+                    current = urljoin(current, loc)
+                    continue
+                if r.status_code >= 400:
+                    raise UserError(f"The site returned an error ({r.status_code}).")
+                ctype = r.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                buf = bytearray()
+                for part in r.iter_content(65536):
+                    buf.extend(part)
+                    if len(buf) > MAX_BYTES:
+                        raise UserError("That page is too large.")
+                return bytes(buf), ctype, current, r.encoding
+        except requests.RequestException as exc:
+            raise UserError("Couldn't reach that link.") from exc
     raise UserError("Too many redirects.")
 
 

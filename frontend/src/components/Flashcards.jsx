@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiRotateCw, FiShuffle } from "react-icons/fi";
 
-import { ICON_BTN } from "../hooks/Ui.js";
+import { ICON_BTN } from "../constants/ui.js";
 
 /** A big flip card with progress, keyboard shortcuts (← → space) and shuffle. */
 export default function Flashcards({ cards }) {

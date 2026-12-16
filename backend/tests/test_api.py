@@ -119,3 +119,14 @@ def test_notebooks_are_isolated(client):
     assert client.get("/api/library", headers=H(a, owner=OTHER_OWNER)).status_code == 404
     assert len(client.get("/api/notebooks", headers={"X-Owner-Key": OWNER}).get_json()["notebooks"]) == 2
     assert [n["id"] for n in client.get("/api/notebooks", headers={"X-Owner-Key": OTHER_OWNER}).get_json()["notebooks"]] == [other]
+
+
+def test_non_string_inputs_rejected(client, sid):
+    for value in (None, 123, [], {}):
+        for endpoint in ("chat", "chat/stream"):
+            response = client.post(f"/api/{endpoint}", headers=H(sid), json={"question": value})
+            assert response.status_code == 400
+            assert response.get_json()["error"]["code"] == "bad_question"
+        response = client.post("/api/library/url", headers=H(sid), json={"url": value})
+        assert response.status_code == 400
+        assert response.get_json()["error"]["code"] == "bad_url"

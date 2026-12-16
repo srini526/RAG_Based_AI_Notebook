@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { FiBookmark, FiCheck, FiCopy, FiRefreshCw } from "react-icons/fi";
 
 import { SourceChip } from "./SourceCard.jsx";
-import { TOOL } from "../hooks/Studiotools.js";
+import { TOOL } from "../constants/studioTools.js";
 import StepProgress from "./StepProgress.jsx";
 
 const Markdown = lazy(() => import("./Markdown.jsx"));

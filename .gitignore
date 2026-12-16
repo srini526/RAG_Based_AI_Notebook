@@ -24,10 +24,14 @@ dist/
 # local database
 backend/data/
 *.db
-*.db
 *.sqlite
 *.sqlite3
 data/
 uploads/
 temp/
-.DS_Store
+
+# local build logs and environment overrides
+frontend/build-error.txt
+*.log
+.env.*
+!.env.example

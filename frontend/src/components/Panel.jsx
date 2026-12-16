@@ -1,4 +1,4 @@
-import { CARD } from "../hooks/Ui.js";
+import { CARD } from "../constants/ui.js";
 
 /**
  * One rounded card of the notebook workspace: a title bar, then a body.
